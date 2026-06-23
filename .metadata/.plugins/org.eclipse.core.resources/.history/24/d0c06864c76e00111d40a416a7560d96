@@ -1,0 +1,61 @@
+package in.kce.dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.ArrayList;
+
+import in.kce.bean.Employee;
+import in.kce.util.DBUtil;
+
+public class EmployeeDAO {
+	//Store Employee
+	public boolean saveEmployee(Employee employee) {
+		//
+		Connection connection=DBUtil.getConnection();
+		String query="insert into employee2(?,?,?)";
+		try {
+			PreparedStatement preparedStatement=connection.prepareStatement(query);
+			preparedStatement.setInt(1, employee.getEmpId());
+			preparedStatement.setString(2, employee.getEmpName());
+			preparedStatement.setString(3, employee.getDesignation());
+			int row=preparedStatement.executeUpdate();
+			if(row>=1) {
+				return true;
+			}
+				
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return false;
+		
+				
+		
+	}
+	//update Employee
+	boolean updateEmployee(Employee employee) {
+		//
+		
+		return true;
+	}
+	//delete Employee
+	boolean deleteEmployee(String empId) {
+		//
+		
+		return true;
+		
+	}
+	//fetch one employee
+	Employee getEmployee(String empId) {
+		//
+		return null;
+		
+	}
+	//fetch all employees
+	ArrayList<Employee> getAllEmployees(){
+		// 
+		
+		return null;
+	}
+}
